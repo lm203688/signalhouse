@@ -27,7 +27,7 @@ SHOTS = [
     ("08-lamp-feedback.png", "Tap a lamp to flip its cross.\nEvery light shows the way."),
     ("14-ch4-relay-floor.png", "Four witnesses.\nOne forged watch log."),
     ("07-ch1-hint.png", "Exact hints.\nNo timer. No fail state."),
-    ("10-ch1-choice.png", "Six choices.\nTwo endings.""),
+    ("10-ch1-choice.png", "Six choices.\nTwo endings."),
     ("17-ending-light.png", "Every lamp burns\nwhere the sea can see."),
 ]
 
