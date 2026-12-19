@@ -50,7 +50,7 @@ func _draw() -> void:
 	if lit == 49:
 		var glow := 0.22 + 0.20 * pulse
 		draw_rect(Rect2(bar_x - 1.0, bar_y - 1.0, bar_w + 2.0, bar_h + 2.0), Color(1.0, 0.84, 0.46, glow), false, 1.2)
-	draw_string(FONT_SERIF, Vector2(136, 16), "PAR %d  ·  TURNS %d  ·  HINTS %d" % [int(state.par), int(state.moves), int(state.level_hints)], HORIZONTAL_ALIGNMENT_LEFT, maxf(w - 146.0, 100.0), 8, Color(0.82, 0.80, 0.72, 0.94))
+	draw_string(FONT_SERIF, Vector2(136, 16), "PAR %d  ·  PRESSES %d  ·  HINTS %d" % [int(state.par), int(state.moves), int(state.level_hints)], HORIZONTAL_ALIGNMENT_LEFT, maxf(w - 146.0, 100.0), 8, Color(0.82, 0.80, 0.72, 0.94))
 	# Mini 24-lamp chapter strip.
 	var total := 24
 	var lit_levels := int(state.current_level_number()) - 1
@@ -72,4 +72,4 @@ func _draw() -> void:
 		else:
 			draw_circle(c, 3.2, Color(0.11, 0.13, 0.15, 0.95))
 			draw_arc(c, 3.2, 0.0, TAU, 12, Color(0.42, 0.36, 0.26, 0.72), 1.0, true)
-	draw_string(FONT_BOLD, Vector2(10, h - 7.0), "PANEL %02d ASHORE" % int(state.current_level_number()), HORIZONTAL_ALIGNMENT_LEFT, 118, 7, Color(0.62, 0.60, 0.54, 0.84))
+	draw_string(FONT_BOLD, Vector2(10, h - 7.0), "BOARD %02d OF 24" % int(state.current_level_number()), HORIZONTAL_ALIGNMENT_LEFT, 118, 7, Color(0.62, 0.60, 0.54, 0.84))
