@@ -61,8 +61,8 @@ func _draw() -> void:
 	var bulb_gap := minf(6.0, maxf((w - 146.0 - 6.0 * float(total - 1)) / float(total), 3.0))
 	for i in range(total):
 		var c := Vector2(sx + i * bulb_gap + 3.0, sy + 8.0)
-		var done := i < lit_levels
-		var cur := i == clampi(lit_levels, 0, total - 1) and not state.is_finished()
+		var done: bool = i < lit_levels
+		var cur: bool = (i == clampi(lit_levels, 0, total - 1)) and not bool(state.is_finished())
 		if done:
 			draw_circle(c, 3.4, Color(1.0, 0.80, 0.44, 0.88))
 			draw_circle(c, 1.5, Color(1.0, 0.95, 0.78, 0.98))

@@ -220,5 +220,5 @@ func _draw() -> void:
 		draw_circle(p["pos"], float(p.get("size", 1.6)) * t, Color(pc.r, pc.g, pc.b, pc.a * t))
 	# Bottom caption strip inside the frame.
 	var chapter_titles := ["I  THE WATCH ROOM", "II  THE OIL CELLAR", "III  THE CLOCKWORK GALLERY", "IV  THE RELAY FLOOR", "V  THE CHART STORE", "VI  THE GREAT LAMP"]
-	var label := chapter_titles[clampi(chapter_index, 0, 5)]
+	var label: String = str(chapter_titles[clampi(chapter_index, 0, 5)])
 	draw_string(ThemeDB.fallback_font, Vector2(ox, h - 6.0), "SIGNAL MATRIX  ·  " + label, HORIZONTAL_ALIGNMENT_CENTER, step * 6.0 + cell, 8, Color(0.72, 0.64, 0.50, 0.0))

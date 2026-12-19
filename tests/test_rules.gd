@@ -160,8 +160,8 @@ func _test_taps_and_cross() -> void:
 	var st = SignalState.new()
 	check(st.chapter_index == 0 and st.level_index == 0 and st.moves == 0, "new game starts at board 1")
 	check(st.lit.size() == 49, "lit array")
-	var before := st.mask
-	var lit_before := st.lit_count
+	var before: int = st.mask
+	var lit_before: int = st.lit_count
 	var res: Dictionary = st.tap(24)
 	check(str(res.get("result", "")) == "ok" and int(res.get("cell", -1)) == 24, "tap accepted")
 	check(st.mask == (before ^ SignalState.cross_mask(24)), "tap XORs cross")
@@ -263,7 +263,7 @@ func _test_hints_and_scoring() -> void:
 	s3.tap(15)
 	var opt3: int = s3.optimal_press(s3.mask)
 	check(SignalState.popcount(opt3) == s3.remaining_turns(), "optimal remaining after detour")
-	var m3 := s3.mask
+	var m3: int = s3.mask
 	for i in range(49):
 		if ((opt3 >> i) & 1) != 0:
 			m3 ^= SignalState.cross_mask(i)
